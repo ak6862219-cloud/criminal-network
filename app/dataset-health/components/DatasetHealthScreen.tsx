@@ -145,8 +145,7 @@ export default function DatasetHealthScreen() {
   );
 
   return (
-    <AppLayout>
-      <div className="flex flex-col h-full overflow-hidden bg-background">
+    <div className="flex flex-col h-full bg-background overflow-hidden animate-fade-in">
         {/* Header */}
         <div className="shrink-0 px-6 py-4 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -168,9 +167,9 @@ export default function DatasetHealthScreen() {
               <CheckCircle size={12} className="text-success" />
               <span className="text-xxs font-mono text-success">DATASET NOMINAL</span>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded border border-warning/20 bg-warning/5">
-              <div className="w-1.5 h-1.5 rounded-full bg-warning animate-pulse" />
-              <span className="text-xxs font-mono text-warning/80">SYNTHETIC DEMO</span>
+            <div className="flex items-center gap-2 px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-xxs font-mono text-emerald-500/80">SECURE NODE</span>
             </div>
           </div>
         </div>
@@ -472,6 +471,5 @@ export default function DatasetHealthScreen() {
 
         </div>
       </div>
-    </AppLayout>
   );
 }

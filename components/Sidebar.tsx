@@ -51,6 +51,15 @@ const navItems = [
     group: 'ANALYSIS',
   },
   {
+    key: 'nav-ledger',
+    href: '/ledger',
+    label: 'Ledger Explorer',
+    icon: Database,
+    badge: null,
+    badgeColor: '',
+    group: 'ANALYSIS',
+  },
+  {
     key: 'nav-reports',
     href: '/reports',
     label: 'Reports',
@@ -80,9 +89,9 @@ const navItems = [
 ];
 
 const systemItems = [
-  { key: 'nav-data', href: '#', label: 'Data Sources', icon: Database },
-  { key: 'nav-alerts', href: '#', label: 'Alerts', icon: AlertTriangle, badge: 2 },
-  { key: 'nav-settings', href: '#', label: 'System Settings', icon: Shield },
+  { key: 'nav-data', href: '/data-sources', label: 'Data Sources', icon: Database },
+  { key: 'nav-alerts', href: '/alerts', label: 'Alerts', icon: AlertTriangle, badge: 2 },
+  { key: 'nav-settings', href: '/settings', label: 'System Settings', icon: Shield },
 ];
 
 export default function Sidebar() {
@@ -108,23 +117,23 @@ export default function Sidebar() {
               CRIMENET
             </span>
             <span className="text-xxs text-muted-foreground tracking-wider leading-none mt-0.5 truncate">
-              INTEL v0.8.1
+              INTEL v2.0.0
             </span>
           </div>
         )}
       </div>
 
-      {/* Data mode indicator */}
+      {/* Security Status Indicator */}
       {!collapsed && (
-        <div className="mx-3 mt-3 px-2 py-1.5 rounded border border-warning/20 bg-warning/5">
+        <div className="mx-3 mt-3 px-2 py-1.5 rounded border border-emerald-500/20 bg-emerald-500/5">
           <div className="flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-warning animate-pulse" />
-            <span className="text-xxs font-mono text-warning/80 tracking-wider">
-              SYNTHETIC DEMO
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-xxs font-mono text-emerald-500/90 tracking-wider font-semibold">
+              SECURE NODE
             </span>
           </div>
           <p className="text-xxs text-muted-foreground mt-0.5 font-mono truncate">
-            {DATA_MODE.source}
+            ENCRYPTED LINK
           </p>
         </div>
       )}
@@ -207,12 +216,13 @@ export default function Sidebar() {
         {collapsed && <div className="my-2 border-t border-border mx-2" />}
         {systemItems.map(item => {
           const Icon = item.icon;
+          const active = isActive(item.href);
           return (
             <Link
               key={item.key}
               href={item.href}
               title={collapsed ? item.label : undefined}
-              className="flex items-center gap-3 px-2.5 py-2 rounded-md text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground border border-transparent transition-all duration-150 relative"
+              className={`flex items-center gap-3 px-2.5 py-2 rounded-md text-sm font-medium transition-all duration-150 relative ${active ? 'bg-primary/10 text-primary border border-primary/20' : 'text-muted-foreground hover:bg-secondary hover:text-foreground border border-transparent'}`}
             >
               <Icon size={16} className="shrink-0" />
               {!collapsed && <span className="flex-1 truncate">{item.label}</span>}

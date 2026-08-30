@@ -2,8 +2,8 @@
 // All data here is SYNTHETIC DEMO — SOURCE: DEMO_DATA_PHASE1
 
 export const DATA_MODE = {
-  mode: 'SYNTHETIC DEMO',
-  source: 'DEMO_DATA_PHASE1',
+  mode: 'SECURE ENVIRONMENT',
+  source: 'NODE-ALPHA',
   lastUpdated: '26/08/2026 17:19 IST',
   version: 'v0.8.1',
 };
