@@ -256,6 +256,7 @@ export default function NetworkGraph({
           ctx.font = `${isSelected ? 'bold ' : ''}10px var(--font-sans)`;
           ctx.fillStyle = isSelected ? '#ffffff' : 'rgba(226,232,240,0.85)';
           ctx.textAlign = 'center';
+          //@ts-ignore
           ctx.fillText(n.label.split(' ')[0], n.x, n.y + r + 12);
         }
       });
@@ -339,6 +340,6 @@ export default function NetworkGraph({
 
 function hexToRgb(hex: string): string {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  if (!result) return '148,163,184';
+  if (!result || typeof(result[1]) !== 'string' || typeof(result[2]) !== 'string' || typeof(result[3]) !== 'string') return '148,163,184';
   return `${parseInt(result[1], 16)},${parseInt(result[2], 16)},${parseInt(result[3], 16)}`;
 }

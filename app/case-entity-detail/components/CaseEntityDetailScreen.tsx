@@ -29,7 +29,7 @@ export default function CaseEntityDetailScreen() {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
 
   // Default to first case if no param provided
-  const caseData = CASES.find(c => c.id === caseIdParam) || CASES[0];
+  const caseData = CASES.find(c => c.id === caseIdParam) || CASES[0]!;
 
   return (
     <div className="flex flex-col h-full">
@@ -44,7 +44,7 @@ export default function CaseEntityDetailScreen() {
             key={`case-sel-${c.id}`}
             href={`/case-entity-detail?caseId=${c.id}`}
             className={`px-2.5 py-1 rounded text-xxs font-mono whitespace-nowrap transition-colors duration-150 border ${
-              c.id === caseData.id
+              c.id === caseData?.id
                 ? 'bg-primary/20 text-primary border-primary/40' :'border-border text-muted-foreground hover:bg-secondary'
             }`}
           >

@@ -193,25 +193,36 @@ export default function GISMap({ filters, kpiFilter, onEventSelect, selectedEven
 
         {/* Movement trails */}
         {(() => {
-          if (!filters.selectedPerson) return null;
-          const personEvents = filteredEvents
-            .filter(e => e.entityName === filters.selectedPerson)
-            .sort((a, b) => a.timestamp.localeCompare(b.timestamp));
-          if (personEvents.length < 2) return null;
-          const points = personEvents.map(e => project(e.lat, e.lng));
+          if (!filters.showMovement) return null;
+
+          const trailEvents = filters.selectedPerson
+            ? filteredEvents.filter(e => e.entityName === filters.selectedPerson)
+            : filteredEvents;
+
+          const points = trailEvents
+            .sort((a, b) => a.timestamp.localeCompare(b.timestamp))
+            .map(e => project(e.lat, e.lng));
+
+          if (points.length < 2) return null;
+
           return (
             <g>
-              {points.slice(0, -1).map((pt, i) => (
-                <line
-                  key={`trail-${i}`}
-                  x1={pt.x} y1={pt.y}
-                  x2={points[i + 1].x} y2={points[i + 1].y}
-                  stroke="#00d4ff"
-                  strokeWidth="1.5"
-                  strokeDasharray="5 3"
-                  opacity="0.7"
-                />
-              ))}
+              {points.slice(0, -1).map((pt, i) => {
+                const nextPoint = points[i + 1];
+                if (!nextPoint) return null;
+
+                return (
+                  <line
+                    key={`trail-${i}`}
+                    x1={pt.x} y1={pt.y}
+                    x2={nextPoint.x} y2={nextPoint.y}
+                    stroke="#00d4ff"
+                    strokeWidth="1.5"
+                    strokeDasharray="5 3"
+                    opacity="0.7"
+                  />
+                );
+              })}
             </g>
           );
         })()}
@@ -277,7 +288,7 @@ export default function GISMap({ filters, kpiFilter, onEventSelect, selectedEven
               <text x={tipX + 8} y={tipY + 80} fill="#8892b0" fontSize="7" fontFamily="monospace">{event.district}, {event.state}</text>
               <text x={tipX + 8} y={tipY + 92} fill="#8892b0" fontSize="7" fontFamily="monospace">Src: {event.evidenceSource}</text>
               <line x1={tipX + 8} y1={tipY + 100} x2={tipX + 192} y2={tipY + 100} stroke="#1e2d4a" strokeWidth="0.5" />
-              <text x={tipX + 8} y={tipY + 112} fill="#4a5568" fontSize="6" fontFamily="monospace">Risk: {event.riskSignal || 'MEDIUM'}</text>
+              <text x={tipX + 8} y={tipY + 112} fill="#4a5568" fontSize="6" fontFamily="monospace">Risk: {event.riskLevel || 'MEDIUM'}</text>
               <text x={tipX + 8} y={tipY + 122} fill="#4a5568" fontSize="6" fontFamily="monospace">File: {event.sourceFile || 'DEMO_DATA_PHASE1'}</text>
             </g>
           );

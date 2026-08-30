@@ -11,6 +11,7 @@ export interface GISFilterState {
   timeRange: '24h' | '7d' | '30d' | 'ALL';
   showHotspots: boolean;
   showMovement: boolean;
+  selectedPerson?: string;
 }
 
 interface GISFiltersProps {

@@ -61,18 +61,22 @@ export default function IntelligencePanel({ event, onClose }: IntelligencePanelP
     );
   }
 
-  const typeConfig = eventTypeConfig[event.type] || eventTypeConfig['EVIDENCE'];
+  const typeConfig = (eventTypeConfig[event.type as keyof typeof eventTypeConfig] ?? eventTypeConfig.EVIDENCE) as {
+    label: string;
+    color: string;
+    icon: React.ElementType;
+  };
   const TypeIcon = typeConfig.icon;
-  const EntityIcon = entityTypeIcon[event.entityType] || User;
+  const EntityIcon = (entityTypeIcon[event.entityType as keyof typeof entityTypeIcon] ?? User) as React.ElementType;
 
   return (
     <div className="intelligence-panel w-72 xl:w-80 flex flex-col h-full animate-slide-in-right">
       {/* Header */}
       <div className="px-4 py-3 border-b border-border flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
-          <TypeIcon size={13} className={typeConfig.color} />
-          <span className={`text-xxs font-mono font-semibold tracking-wider ${typeConfig.color}`}>
-            {typeConfig.label}
+          <TypeIcon size={13} className={typeConfig?.color} />
+          <span className={`text-xxs font-mono font-semibold tracking-wider ${typeConfig?.color}`}>
+            {typeConfig?.label}
           </span>
         </div>
         <button
