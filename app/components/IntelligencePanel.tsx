@@ -33,7 +33,7 @@ const entityTypeIcon: Record<string, React.ElementType> = {
 export default function IntelligencePanel({ event, onClose }: IntelligencePanelProps) {
   if (!event) {
     return (
-      <div className="intelligence-panel w-72 xl:w-80 flex flex-col h-full">
+      <div className="intelligence-panel absolute inset-0 z-20 md:relative w-full md:w-72 xl:w-80 flex flex-col h-full bg-background md:bg-transparent pointer-events-none md:pointer-events-auto opacity-0 md:opacity-100">
         <div className="px-4 py-3 border-b border-border flex items-center justify-between">
           <span className="text-xs font-semibold tracking-wider text-muted-foreground">
             INTELLIGENCE PANEL
@@ -70,7 +70,7 @@ export default function IntelligencePanel({ event, onClose }: IntelligencePanelP
   const EntityIcon = (entityTypeIcon[event.entityType as keyof typeof entityTypeIcon] ?? User) as React.ElementType;
 
   return (
-    <div className="intelligence-panel w-72 xl:w-80 flex flex-col h-full animate-slide-in-right">
+    <div className="intelligence-panel absolute inset-0 z-20 md:relative w-full md:w-72 xl:w-80 flex flex-col h-full animate-slide-in-right bg-background">
       {/* Header */}
       <div className="px-4 py-3 border-b border-border flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">

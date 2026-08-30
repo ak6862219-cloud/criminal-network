@@ -50,9 +50,9 @@ export default function NetworkAnalysisScreen() {
       />
 
       {/* Main content */}
-      <div className="flex flex-1 min-h-0">
+      <div className="flex flex-1 min-h-0 relative">
         {/* Left metrics panel */}
-        <div className="w-56 xl:w-64 border-r border-border flex flex-col overflow-hidden shrink-0">
+        <div className="hidden md:flex w-56 xl:w-64 border-r border-border flex-col overflow-hidden shrink-0">
           <div className="px-3 py-2 border-b border-border">
             <p className="text-xxs font-semibold tracking-wider text-muted-foreground">CENTRALITY METRICS</p>
           </div>
@@ -80,10 +80,12 @@ export default function NetworkAnalysisScreen() {
 
         {/* Right entity sidebar */}
         {selectedNode && (
-          <NetworkEntitySidebar
-            node={selectedNode}
-            onClose={() => setSelectedNode(null)}
-          />
+          <div className="absolute inset-y-0 right-0 z-20 w-full md:w-72 xl:w-80 md:relative bg-background border-l border-border overflow-hidden">
+            <NetworkEntitySidebar
+              node={selectedNode}
+              onClose={() => setSelectedNode(null)}
+            />
+          </div>
         )}
       </div>
 

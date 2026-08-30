@@ -94,7 +94,7 @@ const systemItems = [
   { key: 'nav-settings', href: '/settings', label: 'System Settings', icon: Shield },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
 
@@ -109,17 +109,29 @@ export default function Sidebar() {
       style={{ width: collapsed ? '64px' : '240px', background: '#070709' }}
     >
       {/* Logo */}
-      <div className="flex items-center gap-2.5 px-4 py-4 border-b border-border h-14 shrink-0">
-        <AppLogo size={28} />
-        {!collapsed && (
-          <div className="flex flex-col min-w-0">
-            <span className="text-xs font-bold tracking-widest text-primary leading-none truncate">
-              CRIMENET
-            </span>
-            <span className="text-xxs text-muted-foreground tracking-wider leading-none mt-0.5 truncate">
-              INTEL v2.0.0
-            </span>
-          </div>
+      <div className="flex items-center justify-between px-4 py-4 border-b border-border h-14 shrink-0">
+        <div className="flex items-center gap-2.5">
+          <AppLogo size={28} />
+          {!collapsed && (
+            <div className="flex flex-col min-w-0">
+              <span className="text-xs font-bold tracking-widest text-primary leading-none truncate">
+                CRIMENET
+              </span>
+              <span className="text-xxs text-muted-foreground tracking-wider leading-none mt-0.5 truncate">
+                INTEL v2.0.0
+              </span>
+            </div>
+          )}
+        </div>
+        
+        {/* Mobile close button */}
+        {onMobileClose && (
+          <button 
+            onClick={onMobileClose}
+            className="md:hidden p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary"
+          >
+            <ChevronLeft size={20} />
+          </button>
         )}
       </div>
 

@@ -41,7 +41,7 @@ export default function NetworkEntitySidebar({ node, onClose }: NetworkEntitySid
   const relatedCases = CASES.filter(c => node.caseIds.includes(c.id));
 
   return (
-    <div className="intelligence-panel w-72 xl:w-80 flex flex-col h-full animate-slide-in-right border-l border-border">
+    <div className="intelligence-panel w-full h-full flex flex-col animate-slide-in-right">
       {/* Header */}
       <div className="px-4 py-3 border-b border-border flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
