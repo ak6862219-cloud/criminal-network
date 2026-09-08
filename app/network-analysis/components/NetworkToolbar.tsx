@@ -28,30 +28,30 @@ export default function NetworkToolbar({
   ];
 
   const selectCls = `
-    bg-card border border-border rounded px-2 py-1 text-xs text-foreground
-    focus:outline-none focus:border-primary/50 cursor-pointer font-mono
-    transition-colors duration-150
+    bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-gray-300
+    focus:outline-none focus:border-gray-500 cursor-pointer
+    transition-colors duration-100
   `;
 
   return (
-    <div className="flex items-center gap-2 px-4 py-2 border-b border-border bg-card/50 flex-wrap shrink-0">
-      <div className="flex items-center gap-1.5 text-muted-foreground shrink-0">
+    <div className="flex items-center gap-2 px-4 py-2 border-b border-gray-800 bg-gray-900/50 flex-wrap shrink-0">
+      <div className="flex items-center gap-1.5 text-gray-500 shrink-0">
         <Layers size={12} />
-        <span className="text-xxs font-semibold tracking-wider">GRAPH CONTROLS</span>
+        <span className="text-xxs font-medium">Graph controls</span>
       </div>
-      <div className="w-px h-4 bg-border" />
+      <div className="w-px h-4 bg-gray-800" />
 
       {/* Color mode */}
       <div className="flex items-center gap-1.5">
-        <span className="text-xxs font-mono text-muted-foreground">Color:</span>
-        <div className="flex rounded overflow-hidden border border-border">
+        <span className="text-xxs text-gray-400">Color:</span>
+        <div className="flex rounded overflow-hidden border border-gray-700">
           {colorModes.map(m => (
             <button
               key={`cmode-${m.value}`}
               onClick={() => onColorMode(m.value)}
-              className={`px-2.5 py-1 text-xxs font-mono transition-colors duration-150 ${
+              className={`px-2.5 py-1 text-xxs transition-colors duration-100 ${
                 colorMode === m.value
-                  ? 'bg-primary/20 text-primary' :'text-muted-foreground hover:bg-secondary'
+                  ? 'bg-amber-500/20 text-amber-400' : 'text-gray-400 hover:bg-gray-800'
               }`}
             >
               {m.label}
@@ -66,21 +66,21 @@ export default function NetworkToolbar({
           type="checkbox"
           checked={showLabels}
           onChange={e => onShowLabels(e.target.checked)}
-          className="w-3 h-3 accent-primary"
+          className="w-3 h-3 accent-amber-500"
         />
-        <span className="text-xxs font-mono text-muted-foreground">Labels</span>
+        <span className="text-xxs text-gray-400">Labels</span>
       </label>
 
       {/* Case filter */}
       <div className="flex items-center gap-1.5">
-        <Filter size={11} className="text-muted-foreground" />
+        <Filter size={11} className="text-gray-500" />
         <select
           className={selectCls}
           value={filterCaseId || 'ALL'}
           onChange={e => onFilterCase(e.target.value === 'ALL' ? null : e.target.value)}
           aria-label="Filter by case"
         >
-          <option value="ALL">All Cases</option>
+          <option value="ALL">All cases</option>
           {CASES.map(c => (
             <option key={`case-filter-${c.id}`} value={c.id}>
               {c.id.toUpperCase()} — {c.title.substring(0, 30)}
@@ -92,10 +92,10 @@ export default function NetworkToolbar({
       {filterCaseId && (
         <button
           onClick={() => onFilterCase(null)}
-          className="flex items-center gap-1 px-2 py-1 rounded text-xxs font-mono text-warning border border-warning/30 hover:bg-warning/10 transition-colors duration-150"
+          className="flex items-center gap-1 px-2 py-1 rounded text-xxs text-amber-400 border border-amber-500/30 hover:bg-amber-500/10 transition-colors duration-100"
         >
           <RotateCcw size={10} />
-          RESET
+          Reset
         </button>
       )}
     </div>

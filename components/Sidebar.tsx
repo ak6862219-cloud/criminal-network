@@ -29,8 +29,8 @@ const navItems = [
     label: 'GIS Intelligence',
     icon: Map,
     badge: 3,
-    badgeColor: 'bg-danger',
-    group: 'ANALYSIS',
+    badgeColor: 'bg-red-500',
+    group: 'Analysis',
   },
   {
     key: 'nav-network',
@@ -39,7 +39,7 @@ const navItems = [
     icon: Network,
     badge: null,
     badgeColor: '',
-    group: 'ANALYSIS',
+    group: 'Analysis',
   },
   {
     key: 'nav-case',
@@ -48,7 +48,7 @@ const navItems = [
     icon: FileText,
     badge: null,
     badgeColor: '',
-    group: 'ANALYSIS',
+    group: 'Analysis',
   },
   {
     key: 'nav-ledger',
@@ -57,7 +57,7 @@ const navItems = [
     icon: Database,
     badge: null,
     badgeColor: '',
-    group: 'ANALYSIS',
+    group: 'Analysis',
   },
   {
     key: 'nav-reports',
@@ -66,7 +66,7 @@ const navItems = [
     icon: FileText,
     badge: null,
     badgeColor: '',
-    group: 'INTELLIGENCE',
+    group: 'Intelligence',
   },
   {
     key: 'nav-entities',
@@ -75,7 +75,7 @@ const navItems = [
     icon: Users,
     badge: null,
     badgeColor: '',
-    group: 'INTELLIGENCE',
+    group: 'Intelligence',
   },
   {
     key: 'nav-dataset-health',
@@ -84,14 +84,14 @@ const navItems = [
     icon: HeartPulse,
     badge: null,
     badgeColor: '',
-    group: 'INTELLIGENCE',
+    group: 'Intelligence',
   },
 ];
 
 const systemItems = [
   { key: 'nav-data', href: '/data-sources', label: 'Data Sources', icon: Database },
   { key: 'nav-alerts', href: '/alerts', label: 'Alerts', icon: AlertTriangle, badge: 2 },
-  { key: 'nav-settings', href: '/settings', label: 'System Settings', icon: Shield },
+  { key: 'nav-settings', href: '/settings', label: 'Settings', icon: Shield },
 ];
 
 export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void }) {
@@ -105,20 +105,20 @@ export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void 
 
   return (
     <aside
-      className="relative flex flex-col shrink-0 h-screen border-r border-border transition-all duration-300 ease-in-out"
-      style={{ width: collapsed ? '64px' : '240px', background: '#070709' }}
+      className="relative flex flex-col shrink-0 h-screen border-r border-gray-800 transition-all duration-200 ease-in-out"
+      style={{ width: collapsed ? '64px' : '240px', background: '#0a0a0c' }}
     >
       {/* Logo */}
-      <div className="flex items-center justify-between px-4 py-4 border-b border-border h-14 shrink-0">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-gray-800 h-14 shrink-0">
         <div className="flex items-center gap-2.5">
-          <AppLogo size={28} />
+          <AppLogo size={24} />
           {!collapsed && (
             <div className="flex flex-col min-w-0">
-              <span className="text-xs font-bold tracking-widest text-primary leading-none truncate">
-                CRIMENET
+              <span className="text-sm font-semibold text-white leading-none truncate">
+                CrimeNet
               </span>
-              <span className="text-xxs text-muted-foreground tracking-wider leading-none mt-0.5 truncate">
-                INTEL v2.0.0
+              <span className="text-xxs text-gray-500 leading-none mt-0.5 truncate">
+                Intel Platform
               </span>
             </div>
           )}
@@ -128,38 +128,38 @@ export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void 
         {onMobileClose && (
           <button 
             onClick={onMobileClose}
-            className="md:hidden p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary"
+            className="md:hidden p-1 rounded-md text-gray-400 hover:text-white hover:bg-gray-800"
           >
             <ChevronLeft size={20} />
           </button>
         )}
       </div>
 
-      {/* Security Status Indicator */}
+      {/* Connection Status */}
       {!collapsed && (
-        <div className="mx-3 mt-3 px-2 py-1.5 rounded border border-emerald-500/20 bg-emerald-500/5">
+        <div className="mx-3 mt-3 px-2 py-1.5 rounded border border-gray-700 bg-gray-800/50">
           <div className="flex items-center gap-1.5">
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-xxs font-mono text-emerald-500/90 tracking-wider font-semibold">
-              SECURE NODE
+            <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+            <span className="text-xxs font-medium text-gray-400">
+              Connected
             </span>
           </div>
-          <p className="text-xxs text-muted-foreground mt-0.5 font-mono truncate">
-            ENCRYPTED LINK
+          <p className="text-xxs text-gray-500 mt-0.5 truncate">
+            Last sync: 2 min ago
           </p>
         </div>
       )}
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
-        {/* Group: ANALYSIS */}
+      <nav className="flex-1 overflow-y-auto py-2 px-2 space-y-0.5">
+        {/* Group: Analysis */}
         {!collapsed && (
-          <p className="text-xxs font-semibold tracking-widest text-muted-foreground px-2 py-1.5 mt-1">
-            ANALYSIS
+          <p className="text-xxs font-medium text-gray-500 px-2 py-1.5 mt-1">
+            Analysis
           </p>
         )}
         {navItems
-          .filter(i => i.group === 'ANALYSIS')
+          .filter(i => i.group === 'Analysis')
           .map(item => {
             const Icon = item.icon;
             const active = isActive(item.href);
@@ -169,35 +169,35 @@ export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void 
                 href={item.href}
                 title={collapsed ? item.label : undefined}
                 className={`
-                  flex items-center gap-3 px-2.5 py-2 rounded-md text-sm font-medium transition-all duration-150 group relative
+                  flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-sm transition-colors duration-100 group relative
                   ${active
-                    ? 'bg-primary/10 text-primary border border-primary/20' :'text-muted-foreground hover:bg-secondary hover:text-foreground border border-transparent'
+                    ? 'bg-gray-800 text-white' : 'text-gray-400 hover:bg-gray-800/50 hover:text-gray-200'
                   }
                 `}
               >
                 <Icon size={16} className="shrink-0" />
                 {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
                 {!collapsed && item.badge && (
-                  <span className={`text-xxs font-bold px-1.5 py-0.5 rounded-full ${item.badgeColor} text-white`}>
+                  <span className={`text-xxs font-medium px-1.5 py-0.5 rounded-full ${item.badgeColor} text-white`}>
                     {item.badge}
                   </span>
                 )}
                 {collapsed && item.badge && (
-                  <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-danger" />
+                  <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-red-500" />
                 )}
               </Link>
             );
           })}
 
-        {/* Group: INTELLIGENCE */}
+        {/* Group: Intelligence */}
         {!collapsed && (
-          <p className="text-xxs font-semibold tracking-widest text-muted-foreground px-2 py-1.5 mt-3">
-            INTELLIGENCE
+          <p className="text-xxs font-medium text-gray-500 px-2 py-1.5 mt-3">
+            Intelligence
           </p>
         )}
         {collapsed && <div className="my-2 border-t border-border mx-2" />}
         {navItems
-          .filter(i => i.group === 'INTELLIGENCE')
+          .filter(i => i.group === 'Intelligence')
           .map(item => {
             const Icon = item.icon;
             const active = isActive(item.href);
@@ -207,9 +207,9 @@ export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void 
                 href={item.href}
                 title={collapsed ? item.label : undefined}
                 className={`
-                  flex items-center gap-3 px-2.5 py-2 rounded-md text-sm font-medium transition-all duration-150 group relative
+                  flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-sm transition-colors duration-100 group relative
                   ${active
-                    ? 'bg-primary/10 text-primary border border-primary/20' :'text-muted-foreground hover:bg-secondary hover:text-foreground border border-transparent'
+                    ? 'bg-gray-800 text-white' : 'text-gray-400 hover:bg-gray-800/50 hover:text-gray-200'
                   }
                 `}
               >
@@ -221,8 +221,8 @@ export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void 
 
         {/* System */}
         {!collapsed && (
-          <p className="text-xxs font-semibold tracking-widest text-muted-foreground px-2 py-1.5 mt-3">
-            SYSTEM
+          <p className="text-xxs font-medium text-gray-500 px-2 py-1.5 mt-3">
+            System
           </p>
         )}
         {collapsed && <div className="my-2 border-t border-border mx-2" />}
@@ -234,17 +234,22 @@ export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void 
               key={item.key}
               href={item.href}
               title={collapsed ? item.label : undefined}
-              className={`flex items-center gap-3 px-2.5 py-2 rounded-md text-sm font-medium transition-all duration-150 relative ${active ? 'bg-primary/10 text-primary border border-primary/20' : 'text-muted-foreground hover:bg-secondary hover:text-foreground border border-transparent'}`}
+              className={`
+                flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-sm transition-colors duration-100 relative
+                ${active
+                  ? 'bg-gray-800 text-white' : 'text-gray-400 hover:bg-gray-800/50 hover:text-gray-200'
+                }
+              `}
             >
               <Icon size={16} className="shrink-0" />
               {!collapsed && <span className="flex-1 truncate">{item.label}</span>}
               {!collapsed && item.badge && (
-                <span className="text-xxs font-bold px-1.5 py-0.5 rounded-full bg-warning/20 text-warning">
+                <span className="text-xxs font-medium px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400">
                   {item.badge}
                 </span>
               )}
               {collapsed && item.badge && (
-                <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-warning" />
+                <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-amber-500" />
               )}
             </Link>
           );
@@ -253,15 +258,15 @@ export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void 
 
       {/* System status */}
       {!collapsed && (
-        <div className="px-3 pb-3 border-t border-border pt-3">
+        <div className="px-3 pb-3 border-t border-gray-800 pt-3">
           <div className="flex items-center gap-2 px-2 py-1.5">
-            <Activity size={12} className="text-success shrink-0" />
-            <span className="text-xxs text-muted-foreground font-mono">SYSTEM NOMINAL</span>
+            <Activity size={12} className="text-green-500 shrink-0" />
+            <span className="text-xxs text-gray-400">System nominal</span>
           </div>
           <div className="flex items-center gap-2 px-2 py-0.5">
-            <Layers size={12} className="text-accent shrink-0" />
-            <span className="text-xxs text-muted-foreground font-mono truncate">
-              UPD: {DATA_MODE.lastUpdated}
+            <Layers size={12} className="text-gray-500 shrink-0" />
+            <span className="text-xxs text-gray-500 truncate">
+              Updated: {DATA_MODE.lastUpdated}
             </span>
           </div>
         </div>
@@ -270,7 +275,7 @@ export default function Sidebar({ onMobileClose }: { onMobileClose?: () => void 
       {/* Collapse toggle */}
       <button
         onClick={() => setCollapsed(c => !c)}
-        className="absolute -right-3 top-16 w-6 h-6 rounded-full border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-all duration-150 z-10"
+        className="absolute -right-3 top-16 w-6 h-6 rounded-full border border-gray-700 bg-gray-800 flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-600 transition-colors duration-100 z-10"
         aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
       >
         {collapsed ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}

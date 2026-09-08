@@ -60,18 +60,18 @@ export default function GISFilters({ filters, onChange }: GISFiltersProps) {
     filters.timeRange !== 'ALL';
 
   const selectCls = `
-    bg-card border border-border rounded px-2 py-1 text-xs text-foreground
-    focus:outline-none focus:border-primary/50 cursor-pointer font-mono
-    transition-colors duration-150
+    bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-gray-300
+    focus:outline-none focus:border-gray-500 cursor-pointer
+    transition-colors duration-100
   `;
 
   return (
-    <div className="flex items-center gap-2 px-4 py-2 border-b border-border bg-card/50 flex-wrap">
-      <div className="flex items-center gap-1.5 text-muted-foreground shrink-0">
+    <div className="flex items-center gap-2 px-4 py-2 border-b border-gray-800 bg-gray-900/50 flex-wrap">
+      <div className="flex items-center gap-1.5 text-gray-500 shrink-0">
         <Filter size={12} />
-        <span className="text-xxs font-semibold tracking-wider">FILTERS</span>
+        <span className="text-xxs font-medium">Filters</span>
       </div>
-      <div className="w-px h-4 bg-border" />
+      <div className="w-px h-4 bg-gray-800" />
 
       <select
         className={selectCls}
@@ -117,16 +117,16 @@ export default function GISFilters({ filters, onChange }: GISFiltersProps) {
         ))}
       </select>
 
-      <div className="w-px h-4 bg-border" />
+      <div className="w-px h-4 bg-gray-800" />
 
       <label className="flex items-center gap-1.5 cursor-pointer">
         <input
           type="checkbox"
           checked={filters.showHotspots}
           onChange={e => onChange({ ...filters, showHotspots: e.target.checked })}
-          className="w-3 h-3 accent-primary"
+          className="w-3 h-3 accent-amber-500"
         />
-        <span className="text-xxs font-mono text-muted-foreground">Hotspots</span>
+        <span className="text-xxs text-gray-400">Hotspots</span>
       </label>
 
       <label className="flex items-center gap-1.5 cursor-pointer">
@@ -134,18 +134,18 @@ export default function GISFilters({ filters, onChange }: GISFiltersProps) {
           type="checkbox"
           checked={filters.showMovement}
           onChange={e => onChange({ ...filters, showMovement: e.target.checked })}
-          className="w-3 h-3 accent-accent"
+          className="w-3 h-3 accent-sky-500"
         />
-        <span className="text-xxs font-mono text-muted-foreground">Movement Trails</span>
+        <span className="text-xxs text-gray-400">Movement trails</span>
       </label>
 
       {hasActiveFilters && (
         <button
           onClick={() => onChange({ status: 'ALL', eventType: 'ALL', entityType: 'ALL', timeRange: 'ALL', showHotspots: true, showMovement: false })}
-          className="flex items-center gap-1 px-2 py-1 rounded text-xxs font-mono text-warning border border-warning/30 hover:bg-warning/10 transition-colors duration-150 ml-auto"
+          className="flex items-center gap-1 px-2 py-1 rounded text-xxs text-amber-400 border border-amber-500/30 hover:bg-amber-500/10 transition-colors duration-100 ml-auto"
         >
           <X size={10} />
-          CLEAR
+          Clear
         </button>
       )}
     </div>

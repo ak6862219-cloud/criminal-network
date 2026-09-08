@@ -43,14 +43,14 @@ export default function NetworkEntitySidebar({ node, onClose }: NetworkEntitySid
   return (
     <div className="intelligence-panel w-full h-full flex flex-col animate-slide-in-right">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-border flex items-center justify-between shrink-0">
+      <div className="px-4 py-3 border-b border-gray-800 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-2">
-          <Icon size={14} className="text-primary" />
-          <span className="text-xs font-semibold tracking-wider text-foreground">ENTITY PROFILE</span>
+          <Icon size={14} className="text-amber-400" />
+          <span className="text-xs font-medium text-white">Entity profile</span>
         </div>
         <button
           onClick={onClose}
-          className="w-6 h-6 rounded flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors duration-150"
+          className="w-6 h-6 rounded flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-800 transition-colors duration-100"
           aria-label="Close entity sidebar"
         >
           <X size={12} />
@@ -60,93 +60,93 @@ export default function NetworkEntitySidebar({ node, onClose }: NetworkEntitySid
       <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4">
         {/* Identity */}
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-            <Icon size={18} className="text-primary" />
+          <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
+            <Icon size={18} className="text-amber-400" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-foreground truncate">{node.label}</p>
-            <p className="text-xxs font-mono text-muted-foreground">{node.type}</p>
-            <p className="text-xxs font-mono text-muted-foreground">{node.id.toUpperCase()}</p>
+            <p className="text-sm font-medium text-white truncate">{node.label}</p>
+            <p className="text-xxs text-gray-400">{node.type}</p>
+            <p className="text-xxs text-gray-500">{node.id.toUpperCase()}</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
           <RiskBadge risk={node.riskLevel} />
           {node.betweennessCentrality > 0.6 && (
-            <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-warning/10 border border-warning/30">
-              <Zap size={9} className="text-warning" />
-              <span className="text-xxs font-mono text-warning">BROKER</span>
+            <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30">
+              <Zap size={9} className="text-amber-400" />
+              <span className="text-xxs text-amber-400">Broker</span>
             </div>
           )}
         </div>
 
         {/* Person-specific data */}
         {personData && (
-          <div className="space-y-2 border-t border-border pt-3">
-            <p className="text-xxs font-semibold tracking-wider text-muted-foreground">PERSON DETAILS</p>
+          <div className="space-y-2 border-t border-gray-800 pt-3">
+            <p className="text-xxs font-medium text-gray-500">Person details</p>
             <div className="grid grid-cols-2 gap-2 text-xxs">
               <div>
-                <p className="text-muted-foreground">Age</p>
-                <p className="text-foreground font-mono">{personData.age}</p>
+                <p className="text-gray-500">Age</p>
+                <p className="text-gray-300">{personData.age}</p>
               </div>
               <div>
-                <p className="text-muted-foreground">Alias</p>
-                <p className="text-foreground font-mono">{personData.alias.join(', ') || '—'}</p>
+                <p className="text-gray-500">Alias</p>
+                <p className="text-gray-300">{personData.alias.join(', ') || '—'}</p>
               </div>
               <div className="col-span-2">
-                <p className="text-muted-foreground">Last Seen</p>
-                <p className="text-foreground font-mono">{personData.lastSeen}</p>
+                <p className="text-gray-500">Last seen</p>
+                <p className="text-gray-300">{personData.lastSeen}</p>
               </div>
               <div className="col-span-2">
-                <p className="text-muted-foreground">Last Location</p>
-                <p className="text-foreground font-mono">{personData.lastLocation}</p>
+                <p className="text-gray-500">Last location</p>
+                <p className="text-gray-300">{personData.lastLocation}</p>
               </div>
             </div>
           </div>
         )}
 
         {/* Centrality */}
-        <div className="space-y-2 border-t border-border pt-3">
-          <p className="text-xxs font-semibold tracking-wider text-muted-foreground">ANALYTICS SCORES</p>
+        <div className="space-y-2 border-t border-gray-800 pt-3">
+          <p className="text-xxs font-medium text-gray-500">Analytics scores</p>
           <div className="space-y-2">
             {[
-              { label: 'Degree Centrality', value: node.degreeCentrality, color: 'bg-primary' },
-              { label: 'Betweenness', value: node.betweennessCentrality, color: 'bg-accent' },
+              { label: 'Degree centrality', value: node.degreeCentrality, color: 'bg-amber-500' },
+              { label: 'Betweenness', value: node.betweennessCentrality, color: 'bg-sky-500' },
             ].map(m => (
               <div key={`score-${m.label}`}>
                 <div className="flex justify-between mb-1">
-                  <span className="text-xxs text-muted-foreground">{m.label}</span>
-                  <span className="text-xxs font-mono text-foreground tabular-nums">{m.value.toFixed(3)}</span>
+                  <span className="text-xxs text-gray-400">{m.label}</span>
+                  <span className="text-xxs text-gray-300 tabular-nums">{m.value.toFixed(3)}</span>
                 </div>
-                <div className="w-full bg-secondary rounded-full h-1.5">
+                <div className="w-full bg-gray-800 rounded-full h-1.5">
                   <div className={`h-1.5 rounded-full ${m.color}`} style={{ width: `${m.value * 100}%` }} />
                 </div>
               </div>
             ))}
           </div>
           <div className="flex items-center gap-2 mt-1">
-            <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: node.communityId === 'comm-A' ? '#f59e0b' : node.communityId === 'comm-B' ? '#06b6d4' : node.communityId === 'comm-C' ? '#ef4444' : '#22c55e' }} />
-            <span className="text-xxs font-mono text-muted-foreground">Community: <span className="text-foreground">{node.communityId.toUpperCase()}</span></span>
+            <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: node.communityId === 'comm-A' ? '#d97706' : node.communityId === 'comm-B' ? '#0ea5e9' : node.communityId === 'comm-C' ? '#dc2626' : '#16a34a' }} />
+            <span className="text-xxs text-gray-400">Community: <span className="text-gray-300">{node.communityId.toUpperCase()}</span></span>
           </div>
         </div>
 
         {/* Connections */}
-        <div className="space-y-2 border-t border-border pt-3">
-          <p className="text-xxs font-semibold tracking-wider text-muted-foreground">
-            CONNECTIONS ({connectedEdges.length})
+        <div className="space-y-2 border-t border-gray-800 pt-3">
+          <p className="text-xxs font-medium text-gray-500">
+            Connections ({connectedEdges.length})
           </p>
           <div className="space-y-1.5 max-h-40 overflow-y-auto">
             {connectedEdges.map(edge => {
               const otherId = edge.source === node.id ? edge.target : edge.source;
               const other = NETWORK_EDGES.find(e => e.source === otherId || e.target === otherId);
               return (
-                <div key={`conn-${edge.id}`} className={`flex items-center gap-2 px-2 py-1.5 rounded border ${edge.isCorrelated ? 'correlated-badge' : 'bg-secondary/40 border-border'}`}>
+                <div key={`conn-${edge.id}`} className={`flex items-center gap-2 px-2 py-1.5 rounded border ${edge.isCorrelated ? 'bg-amber-500/10 border-amber-500/30' : 'bg-gray-800/50 border-gray-800'}`}>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xxs text-foreground truncate font-mono">{otherId.toUpperCase()}</p>
-                    <p className="text-xxs text-muted-foreground">{edge.relationshipType.replace(/_/g, ' ')}</p>
+                    <p className="text-xxs text-gray-300 truncate">{otherId.toUpperCase()}</p>
+                    <p className="text-xxs text-gray-500">{edge.relationshipType.replace(/_/g, ' ')}</p>
                   </div>
                   {edge.isCorrelated && (
-                    <AlertTriangle size={9} className="text-warning shrink-0" />
+                    <AlertTriangle size={9} className="text-amber-400 shrink-0" />
                   )}
                 </div>
               );
@@ -156,15 +156,15 @@ export default function NetworkEntitySidebar({ node, onClose }: NetworkEntitySid
 
         {/* Correlated evidence */}
         {correlatedEdges.length > 0 && (
-          <div className="space-y-2 border-t border-border pt-3">
+          <div className="space-y-2 border-t border-gray-800 pt-3">
             <div className="flex items-center gap-2">
-              <AlertTriangle size={11} className="text-warning" />
-              <p className="text-xxs font-semibold tracking-wider text-warning">
-                CORRELATED EVIDENCE ({correlatedEdges.length})
+              <AlertTriangle size={11} className="text-amber-400" />
+              <p className="text-xxs font-medium text-amber-400">
+                Correlated evidence ({correlatedEdges.length})
               </p>
             </div>
-            <div className="px-2 py-1.5 rounded bg-warning/5 border border-warning/20">
-              <p className="text-xxs text-muted-foreground leading-relaxed">
+            <div className="px-2 py-1.5 rounded bg-amber-500/5 border border-amber-500/20">
+              <p className="text-xxs text-gray-400 leading-relaxed">
                 Analytical correlation detected across evidence sources. Labelled as analytical signal — not proof of criminal activity.
               </p>
             </div>
@@ -172,15 +172,15 @@ export default function NetworkEntitySidebar({ node, onClose }: NetworkEntitySid
         )}
 
         {/* Related cases */}
-        <div className="space-y-2 border-t border-border pt-3">
-          <p className="text-xxs font-semibold tracking-wider text-muted-foreground">
-            RELATED CASES ({relatedCases.length})
+        <div className="space-y-2 border-t border-gray-800 pt-3">
+          <p className="text-xxs font-medium text-gray-500">
+            Related cases ({relatedCases.length})
           </p>
           {relatedCases.map(c => (
-            <div key={`case-${c.id}`} className="flex items-center justify-between gap-2 px-2 py-1.5 rounded bg-secondary/40 border border-border">
+            <div key={`case-${c.id}`} className="flex items-center justify-between gap-2 px-2 py-1.5 rounded bg-gray-800/50 border border-gray-800">
               <div className="min-w-0">
-                <p className="text-xxs font-mono text-primary">{c.id.toUpperCase()}</p>
-                <p className="text-xxs text-foreground truncate">{c.title}</p>
+                <p className="text-xxs text-amber-400">{c.id.toUpperCase()}</p>
+                <p className="text-xxs text-gray-300 truncate">{c.title}</p>
               </div>
               <CaseStatusBadge status={c.status} />
             </div>
@@ -189,13 +189,13 @@ export default function NetworkEntitySidebar({ node, onClose }: NetworkEntitySid
       </div>
 
       {/* Actions */}
-      <div className="px-4 py-3 border-t border-border shrink-0 space-y-2">
+      <div className="px-4 py-3 border-t border-gray-800 shrink-0 space-y-2">
         <Link
           href={`/case-entity-detail?entityId=${node.id}`}
-          className="flex items-center justify-center gap-2 w-full px-3 py-2 rounded bg-primary/10 border border-primary/30 text-primary text-xs font-semibold hover:bg-primary/20 transition-colors duration-150"
+          className="flex items-center justify-center gap-2 w-full px-3 py-2 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium hover:bg-amber-500/20 transition-colors duration-100"
         >
           <ExternalLink size={12} />
-          Open Full Entity Profile
+          Open full entity profile
         </Link>
       </div>
     </div>

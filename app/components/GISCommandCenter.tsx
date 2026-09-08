@@ -49,18 +49,18 @@ export default function GISCommandCenter() {
   return (
     <div className="flex flex-col h-full">
       {/* Page header */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-border shrink-0">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-gray-800 shrink-0">
         <div>
-          <h1 className="text-base font-bold text-foreground tracking-tight">
+          <h1 className="text-base font-semibold text-white">
             GIS Intelligence Command Center
           </h1>
-          <p className="text-xxs text-muted-foreground font-mono mt-0.5">
-            GEOSPATIAL ANALYSIS — INDIA CRIMINAL NETWORK MAPPING
+          <p className="text-xxs text-gray-500 mt-0.5">
+            Geospatial analysis — India criminal network mapping
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-          <span className="text-xxs font-mono text-muted-foreground">LIVE MAP</span>
+          <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+          <span className="text-xxs text-gray-400">Live</span>
         </div>
       </div>
 

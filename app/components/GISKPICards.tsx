@@ -18,98 +18,90 @@ export default function GISKPICards({ activeFilter, onFilterChange }: GISKPICard
   const cards = [
     {
       id: 'kpi-total',
-      label: 'TOTAL CASES',
+      label: 'Total cases',
       value: stats.totalCases,
       icon: FileText,
       filterKey: null,
-      color: 'text-foreground',
-      border: 'border-border',
-      bg: 'bg-card',
-      glow: '',
+      color: 'text-gray-300',
+      border: 'border-gray-800',
+      bg: 'bg-gray-900/50',
       trend: null,
     },
     {
       id: 'kpi-active',
-      label: 'ACTIVE CASES',
+      label: 'Active cases',
       value: stats.activeCases,
       icon: AlertCircle,
       filterKey: 'ACTIVE' as CaseStatus,
-      color: 'text-danger',
-      border: activeFilter === 'ACTIVE' ? 'border-danger/50' : 'border-danger/20',
-      bg: 'bg-card',
-      glow: 'glow-red',
+      color: 'text-red-400',
+      border: activeFilter === 'ACTIVE' ? 'border-red-500/40' : 'border-gray-800',
+      bg: 'bg-gray-900/50',
       trend: '+2 this week',
     },
     {
       id: 'kpi-solved',
-      label: 'SOLVED CASES',
+      label: 'Solved cases',
       value: stats.solvedCases,
       icon: CheckCircle,
       filterKey: 'SOLVED' as CaseStatus,
-      color: 'text-success',
-      border: activeFilter === 'SOLVED' ? 'border-success/50' : 'border-success/20',
-      bg: 'bg-card',
-      glow: '',
+      color: 'text-green-400',
+      border: activeFilter === 'SOLVED' ? 'border-green-500/40' : 'border-gray-800',
+      bg: 'bg-gray-900/50',
       trend: null,
     },
     {
       id: 'kpi-pending',
-      label: 'PENDING CASES',
+      label: 'Pending cases',
       value: stats.pendingCases,
       icon: Clock,
       filterKey: 'PENDING' as CaseStatus,
-      color: 'text-warning',
-      border: activeFilter === 'PENDING' ? 'border-warning/50' : 'border-warning/20',
-      bg: 'bg-card',
-      glow: '',
+      color: 'text-amber-400',
+      border: activeFilter === 'PENDING' ? 'border-amber-500/40' : 'border-gray-800',
+      bg: 'bg-gray-900/50',
       trend: null,
     },
     {
       id: 'kpi-persons',
-      label: 'PERSONS OF INTEREST',
+      label: 'Persons of interest',
       value: stats.personsOfInterest,
       icon: Users,
       filterKey: 'PERSONS',
-      color: 'text-accent',
-      border: activeFilter === 'PERSONS' ? 'border-accent/50' : 'border-accent/20',
-      bg: 'bg-card',
-      glow: 'glow-cyan',
+      color: 'text-sky-400',
+      border: activeFilter === 'PERSONS' ? 'border-sky-500/40' : 'border-gray-800',
+      bg: 'bg-gray-900/50',
       trend: null,
     },
     {
       id: 'kpi-relationships',
-      label: 'TOTAL RELATIONSHIPS',
+      label: 'Total relationships',
       value: stats.totalRelationships,
       icon: GitBranch,
       filterKey: null,
-      color: 'text-secondary-foreground',
-      border: 'border-border',
-      bg: 'bg-card',
-      glow: '',
+      color: 'text-gray-400',
+      border: 'border-gray-800',
+      bg: 'bg-gray-900/50',
       trend: null,
     },
     {
       id: 'kpi-evidence',
-      label: 'EVIDENCE RECORDS',
+      label: 'Evidence records',
       value: stats.evidenceRecords,
       icon: Shield,
       filterKey: null,
-      color: 'text-foreground',
-      border: 'border-border',
-      bg: 'bg-card',
-      glow: '',
+      color: 'text-gray-300',
+      border: 'border-gray-800',
+      bg: 'bg-gray-900/50',
       trend: null,
     },
     {
       id: 'kpi-geo',
-      label: 'GEOSPATIAL EVENTS',
+      label: 'Geospatial events',
       value: stats.geospatialEvents,
       icon: MapPin,
       filterKey: 'GEO',
-      color: 'text-primary',
-      border: activeFilter === 'GEO' ? 'border-primary/50' : 'border-primary/20',
-      bg: 'bg-card',
-      glow: '',
+      color: 'text-amber-400',
+      border: activeFilter === 'GEO' ? 'border-amber-500/40' : 'border-gray-800',
+      bg: 'bg-gray-900/50',
       trend: `+${Math.floor(stats.geospatialEvents * 0.15)} today`,
     },
   ];
@@ -126,30 +118,31 @@ export default function GISKPICards({ activeFilter, onFilterChange }: GISKPICard
             onClick={() => clickable ? onFilterChange(isActive ? null : card.filterKey) : undefined}
             disabled={!clickable}
             className={`
-              intel-card flex flex-col gap-1 p-3 text-left transition-all duration-200
-              ${card.border}
-              ${isActive ? `${card.glow} ring-1 ring-current` : ''}
-              ${clickable ? 'cursor-pointer intel-card-hover active:scale-95' : 'cursor-default'}
+              flex flex-col gap-1 p-3 text-left transition-colors duration-100 rounded-md
+              ${card.border} border
+              ${isActive ? 'ring-1 ring-current' : ''}
+              ${clickable ? 'cursor-pointer hover:bg-gray-800/50 active:bg-gray-800' : 'cursor-default'}
+              ${card.bg}
             `}
           >
             <div className="flex items-center justify-between">
-              <Icon size={13} className={card.color} />
+              <Icon size={14} className={card.color} />
               {card.trend && (
-                <span className="text-xxs font-mono text-success">↑</span>
+                <span className="text-xxs text-green-400">↑</span>
               )}
             </div>
-            <div className={`text-xl font-bold tabular-nums font-mono ${card.color}`}>
+            <div className={`text-xl font-semibold tabular-nums ${card.color}`}>
               {card.value.toLocaleString('en-IN')}
             </div>
-            <div className="text-xxs font-semibold tracking-wider text-muted-foreground leading-tight">
+            <div className="text-xxs text-gray-500 leading-tight">
               {card.label}
             </div>
             {card.trend && (
-              <div className="text-xxs text-muted-foreground font-mono">{card.trend}</div>
+              <div className="text-xxs text-gray-500">{card.trend}</div>
             )}
             {clickable && (
-              <div className={`text-xxs font-mono mt-0.5 ${isActive ? 'text-primary' : 'text-muted-foreground/50'}`}>
-                {isActive ? '● FILTER ACTIVE' : '○ CLICK TO FILTER'}
+              <div className={`text-xxs mt-0.5 ${isActive ? 'text-amber-400' : 'text-gray-600'}`}>
+                {isActive ? 'Filter active' : 'Click to filter'}
               </div>
             )}
           </button>

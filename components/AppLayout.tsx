@@ -26,16 +26,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden w-full">
         {/* Mobile Header (Hamburger) */}
-        <div className="md:hidden flex items-center justify-between p-3 border-b border-border bg-card shrink-0">
+        <div className="md:hidden flex items-center justify-between p-3 border-b border-gray-800 bg-gray-900 shrink-0">
           <div className="flex items-center gap-2">
             <button 
               onClick={() => setMobileMenuOpen(true)}
-              className="p-1.5 rounded-md hover:bg-secondary text-foreground"
+              className="p-1.5 rounded-md hover:bg-gray-800 text-white"
             >
               <Menu size={20} />
             </button>
             <AppLogo size={20} />
-            <span className="text-sm font-bold tracking-widest text-primary">CRIMENET</span>
+            <span className="text-sm font-semibold text-white">CrimeNet</span>
           </div>
         </div>
 
